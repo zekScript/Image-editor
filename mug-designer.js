@@ -11,6 +11,7 @@ import { layerManager } from "./JS_modules/layerManager.mjs";
 import { canvasResize } from "./JS_modules/canvas.mjs";
 import { objArrangement } from "./JS_modules/objArrangement.mjs";
 import { exportImg } from "./JS_modules/exportImg.mjs";
+import { undoRedo } from "./JS_modules/undoRedo.mjs";
 
 window.onload = () => {
 
@@ -26,6 +27,7 @@ window.onload = () => {
   objArrangement(canvas);
   exportImg(canvas);
   canvasResize(canvas);
+  undoRedo(canvas);
 
 };
 
