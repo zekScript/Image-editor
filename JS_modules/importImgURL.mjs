@@ -1,5 +1,5 @@
 export function importImgURL(canvas) {
-    btnLoadUrl = document.getElementById("btnLoadUrl");
+    const btnLoadUrl = document.getElementById("btnLoadUrl");
 
     btnLoadUrl.onclick = () => {
         const url = imgUrl.value;

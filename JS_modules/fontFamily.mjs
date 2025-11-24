@@ -10,7 +10,7 @@ export function fontFamily(canvas) {
   };
 
 
-  const API_KEY = "AIzaSyA6f3-ZgDt5KTWjzvf8W5TSplr9EBMP-Ng"
+  const API_KEY = "AIzaSyA6f3-ZgDt5KTWjzvf8W5TSplr9EBMP-Ng";
 
   const fontSelect = document.getElementById("fontFamily");
 
@@ -90,9 +90,4 @@ export function fontFamily(canvas) {
     obj.setCoords();
     canvas.requestRenderAll();
   });
-
-
-
-
-
 }
