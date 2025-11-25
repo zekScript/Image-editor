@@ -1,6 +1,5 @@
 export function fontFamily(canvas) {
   const fontFamily = document.getElementById("fontFamily");
-
   fontFamily.oninput = () => {
     const o = canvas.getActiveObject();
     if (o && (o.type === "textbox" || o.type === "i-text")) {
@@ -8,39 +7,34 @@ export function fontFamily(canvas) {
       canvas.requestRenderAll();
     }
   };
-
   const API_KEY = "AIzaSyA6f3-ZgDt5KTWjzvf8W5TSplr9EBMP-Ng";
   const fontSelect = document.getElementById("fontFamily");
-
+  
   async function loadGoogleFontsList() {
     if (!fontSelect) return;
-
     try {
       const res = await fetch(
         `https://www.googleapis.com/webfonts/v1/webfonts?key=${API_KEY}&sort=alpha`
       );
-
       if (!res.ok) {
         console.error("Google API error:", res.status);
         return;
       }
-
       const data = await res.json();
-
+      // Clear placeholder options
       fontSelect.innerHTML = "";
-
+      // Insert all fonts alphabetically
       data.items.forEach(font => {
         const opt = document.createElement("option");
         opt.value = font.family;
         opt.textContent = font.family;
         fontSelect.appendChild(opt);
       });
-
     } catch (err) {
       console.error("Error loading fonts:", err);
     }
   }
-
+  
   function loadGoogleFontDynamically(fontFamily) {
     const id = "font-" + fontFamily.replace(/\s+/g, "-");
 

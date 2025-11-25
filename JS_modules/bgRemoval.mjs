@@ -3,7 +3,6 @@ export function bgRemoval(canvas) {
     const bgColorPicker = document.getElementById("bgColorPicker");
     const bgTolerance = document.getElementById("bgTolerance");
     const tolValue = document.getElementById("tolValue");
-    const btnSampleColor = document.getElementById("btnSampleColor");
 
     if (bgTolerance && tolValue) {
         bgTolerance.oninput = () => {

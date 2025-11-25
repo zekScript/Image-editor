@@ -9,7 +9,7 @@ export function TextAndShapes(canvas){
           fontSize: 40,
           fill: "#000000",
           editable: true,
-          fontFamily: "Arial",
+          // fontFamily: "Arial",
         });
         canvas.add(t).setActiveObject(t);
       };
