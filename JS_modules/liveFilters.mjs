@@ -1,7 +1,7 @@
 export function liveFilters(canvas) {
 
-    btnApplyFilters = document.getElementById("btnApplyFilters");
-    btnResetFilters = document.getElementById("btnResetFilters");
+   const btnApplyFilters = document.getElementById("btnApplyFilters");
+   const btnResetFilters = document.getElementById("btnResetFilters");
 
 
 

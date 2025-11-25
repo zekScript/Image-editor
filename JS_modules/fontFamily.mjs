@@ -9,9 +9,7 @@ export function fontFamily(canvas) {
     }
   };
 
-
-  const API_KEY = "AIzaSyA6f3-ZgDt5KTWjzvf8W5TSplr9EBMP-Ng"
-
+  const API_KEY = "AIzaSyA6f3-ZgDt5KTWjzvf8W5TSplr9EBMP-Ng";
   const fontSelect = document.getElementById("fontFamily");
 
   async function loadGoogleFontsList() {
@@ -29,10 +27,8 @@ export function fontFamily(canvas) {
 
       const data = await res.json();
 
-      // Clear placeholder options
       fontSelect.innerHTML = "";
 
-      // Insert all fonts alphabetically
       data.items.forEach(font => {
         const opt = document.createElement("option");
         opt.value = font.family;
@@ -48,51 +44,53 @@ export function fontFamily(canvas) {
   function loadGoogleFontDynamically(fontFamily) {
     const id = "font-" + fontFamily.replace(/\s+/g, "-");
 
-    // prevent duplicates
     if (document.getElementById(id)) return;
 
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.id = id;
-    link.href =
-      `https://fonts.googleapis.com/css2?family=${fontFamily.replace(/ /g, "+")}:wght@100;200;300;400;500;600;700;900&display=swap`;
+    link.href = `https://fonts.googleapis.com/css2?family=${fontFamily.replace(/ /g, "+")}:wght@100;200;300;400;500;600;700;900&display=swap`;
 
     document.head.appendChild(link);
   }
 
-  // Load the whole font list once on startup
   loadGoogleFontsList();
 
-  // Apply font to active text object
   fontSelect.addEventListener("change", async () => {
-    const font = fontSelect.value;
-    const obj = canvas.getActiveObject();
+  const font = fontSelect.value;
+  
+  const obj = canvas.getActiveObject();
 
-    if (!obj || obj.type !== "textbox") return;
+  if (!obj || obj.type !== "textbox") return;
 
-    loadGoogleFontDynamically(font);
+  loadGoogleFontDynamically(font);
 
-    // Wait for the font to load before applying it
-    try {
-      await document.fonts.load(`16px "${font}"`);
-    } catch (err) {
-      console.warn("Font load timeout:", err);
-    }
+  // Wait for font to load
+  try {
+    await document.fonts.load(`40px "${font}"`);
+  } catch (err) {
+    console.warn("Font load timeout:", err);
+  }
 
-    // Force cache clear by accessing the internal cache
-    if (fabric.charWidthsCache) {
-      fabric.charWidthsCache = {};
-    }
+  // Clear Fabric cache
+  fabric.charWidthsCache = {};
 
-    // Set the font and force re-render
-    obj.set("fontFamily", font);
-    obj._clearTextCache();
-    obj.setCoords();
-    canvas.requestRenderAll();
-  });
+  // Reset width so it can expand
+  obj._clearCache();
+  obj.dynamicMinWidth = 0;
+  obj.minWidth = 0;
+  obj.width = null; // ← THIS FIXES THE SHRINKING
+  obj.text = obj.text; // force internal update
 
+  // Apply font
+  obj.set("fontFamily", font);
 
+  // Recalculate proper dimensions
+  obj.initDimensions();
+  obj.setCoords();
 
-
+  canvas.requestRenderAll();
+  
+});
 
 }

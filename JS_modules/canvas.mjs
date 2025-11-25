@@ -9,6 +9,9 @@ export function canvasResize(canvas) {
   const canvasH = document.getElementById("canvasH");
 
   btnResize.onclick = () => {
+    if(canvasW.value < 1000){
+      return alert("Width cant be below 1000")
+    }
     canvas.setWidth(parseInt(canvasW.value));
     canvas.setHeight(parseInt(canvasH.value));
     canvas.requestRenderAll();

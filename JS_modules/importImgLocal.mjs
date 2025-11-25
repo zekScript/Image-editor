@@ -1,7 +1,7 @@
 export function importImgLocal(canvas) {
 
 
-  fileImage = document.getElementById("fileImage");
+  const fileImage = document.getElementById("fileImage");
 
 
   fileImage.onchange = (e) => {
