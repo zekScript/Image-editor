@@ -37,71 +37,54 @@ export function fontFamily(canvas) {
   
   function loadGoogleFontDynamically(fontFamily) {
     const id = "font-" + fontFamily.replace(/\s+/g, "-");
-    // prevent duplicates
-    if (document.getElementById(id)) {
-      return Promise.resolve(); // Font already loaded
-    }
-    
-    return new Promise((resolve, reject) => {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.id = id;
-      link.href =
-        `https://fonts.googleapis.com/css2?family=${fontFamily.replace(/ /g, "+")}:wght@100;200;300;400;500;600;700;900&display=swap`;
-      
-      link.onload = () => resolve();
-      link.onerror = () => reject(new Error(`Failed to load font: ${fontFamily}`));
-      
-      document.head.appendChild(link);
-    });
+
+    if (document.getElementById(id)) return;
+
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.id = id;
+    link.href = `https://fonts.googleapis.com/css2?family=${fontFamily.replace(/ /g, "+")}:wght@100;200;300;400;500;600;700;900&display=swap`;
+
+    document.head.appendChild(link);
   }
-  
-  // Load the whole font list once on startup
+
   loadGoogleFontsList();
-  
-  // Apply font to active text object
+
   fontSelect.addEventListener("change", async () => {
-    const font = fontSelect.value;
-    const obj = canvas.getActiveObject();
-    if (!obj || (obj.type !== "textbox" && obj.type !== "i-text")) return;
-    
-    try {
-      // Load the Google Font stylesheet
-      await loadGoogleFontDynamically(font);
-      
-      // Wait for the font to be actually available
-      await document.fonts.load(`16px "${font}"`);
-      
-      // Additional safety delay to ensure font is fully loaded
-      await new Promise(resolve => setTimeout(resolve, 100));
-      
-      // Force cache clear
-      if (fabric.charWidthsCache) {
-        fabric.charWidthsCache = {};
-      }
-      
-      // Clear any internal fabric.js caches
-      if (obj._clearCache) {
-        obj._clearCache();
-      }
-      
-      // Set the font and force re-render
-      obj.set("fontFamily", font);
-      
-      // Clear text-specific caches
-      if (obj._clearTextCache) {
-        obj._clearTextCache();
-      }
-      
-      // Force recalculation of text dimensions
-      obj.initDimensions();
-      obj.setCoords();
-      
-      // Request render
-      canvas.requestRenderAll();
-      
-    } catch (err) {
-      console.error("Font load error:", err);
-    }
-  });
+  const font = fontSelect.value;
+  
+  const obj = canvas.getActiveObject();
+
+  if (!obj || obj.type !== "textbox") return;
+
+  loadGoogleFontDynamically(font);
+
+  // Wait for font to load
+  try {
+    await document.fonts.load(`40px "${font}"`);
+  } catch (err) {
+    console.warn("Font load timeout:", err);
+  }
+
+  // Clear Fabric cache
+  fabric.charWidthsCache = {};
+
+  // Reset width so it can expand
+  obj._clearCache();
+  obj.dynamicMinWidth = 0;
+  obj.minWidth = 0;
+  obj.width = null; // ← THIS FIXES THE SHRINKING
+  obj.text = obj.text; // force internal update
+
+  // Apply font
+  obj.set("fontFamily", font);
+
+  // Recalculate proper dimensions
+  obj.initDimensions();
+  obj.setCoords();
+
+  canvas.requestRenderAll();
+  
+});
+
 }

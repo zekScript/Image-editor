@@ -4,79 +4,94 @@
 
 <head>
   <meta charset="utf-8" />
-  <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://localhost:3000 https://cdnjs.cloudflare.com; 
-               script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; 
-               img-src 'self' data: http://localhost:3000; 
-               style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;"> -->
-
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Pure JS Mug Designer</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
   <script type="module" src="mug-designer.js"></script>
-
   <script src="https://cdn.tailwindcss.com"></script>
-
 </head>
+<style>
+  input{
+    background-color: #E5DBD3;
+    border: 1px white solid ;
+    border-radius: 8px;
+    padding: 10px 16px 10px 16px;
+    gap:10px;
+  }
+  input[type="file"]{
+    all: unset;
+  }
+  input:focus {
+    outline: none;
+  }
+  ::placeholder{
+    color: black !important;
+  }
+  input::file-selector-button {
+  background-color: #FF5B4A;
+  border:none;
+  font-weight: 400;
+  color:white;
+  cursor: pointer;
+}
+</style>
 
-<body class="bg-gray-100 p-6 flex gap-6 font-sans">
-  <div class="w-96 bg-white rounded-xl p-4 shadow-lg overflow-y-auto h-[90vh]">
-    <h2 class="text-2xl font-semibold mb-2">Mug Designer — Pure JS</h2>
-    <p class="text-sm text-gray-500 mb-4">Upload assets, add text, move/scale/rotate, apply filters, and export a
+<body class="bg-[#E5DBD3] p-2 sm:p-6 flex flex-col lg:flex-row gap-2 sm:gap-6 font-sans min-h-screen">
+  <div class="w-full font-[400] lg:w-96 overflow-hidden rounded-xl p-3 sm:p-4 shadow-lg overflow-y-auto lg:h-[90vh]">
+    <h2 class="text-xl sm:text-2xl font-semibold mb-2">Photo editor</h2>
+    <p class="text-xs sm:text-sm text-gray-500 mb-4">Upload assets, add text, move/scale/rotate, apply filters, and export a
       print-ready PNG.</p>
 
-    <hr class="my-4" />
 
-    <h3 class="font-semibold mb-2">Import</h3>
-    <input id="fileImage" type="file" accept="image/*" class="mb-2 w-full" />
-    <!-- <input id="fileMockup" type="file" accept="image/*" class="mb-2 w-full" /> -->
+    <h3 class="font-semibold mb-2 text-sm sm:text-base">Import</h3>
+    <input id="fileImage" type="file" accept="image/*" class="mb-2  w-full text-sm" />
 
-    <label class="text-sm text-gray-600">Paste image URL</label>
+    <label class="text-xs sm:text-sm text-gray-600">Paste image URL</label>
+    <div class="flex gap-2 mb-2">
+      <input id="imgUrl" type="text" class="flex-1  rounded p-2 w-full text-sm" placeholder="https://..." />
+    </div>
+    <div class="mb-4">
+      <button id="btnLoadUrl" class="px-3 py-2 bg-[#1A1A1A0D] text-black hover:bg-[#FF5B4A] hover:text-white transition duration-300 rounded text-sm">Load</button>
+    </div>
+
+    <h3 class="font-semibold mb-2 text-sm sm:text-base">Add content</h3>
     <div class="flex gap-2 mb-4">
-      <input id="imgUrl" class="flex-1 border rounded p-2" placeholder="https://..." />
-    </div>
-    <div>
-      <button id="btnLoadUrl" class="px-3 py-2 bg-blue-600 text-white rounded flex">Load</button>
+      <button id="btnAddText" class="flex-1 px-2 sm:px-3 py-2 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded text-sm">Add Text</button>
+      <button id="btnAddRect" class="flex-1 px-2 sm:px-3 py-2 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded text-sm">Add Shape</button>
     </div>
 
-    <h3 class="font-semibold mb-2">Add content</h3>
-    <div class="flex gap-2 mb-4">
-      <button id="btnAddText" class="px-3 py-2 bg-gray-200 rounded">Add Text</button>
-      <button id="btnAddRect" class="px-3 py-2 bg-gray-200 rounded">Add Shape</button>
-    </div>
 
-    <hr class="my-4" />
-
-    <h3 class="font-semibold mb-2">Selected object</h3>
-    <div id="properties" class="space-y-2 mb-4 text-sm">
+    <h3 class="font-semibold mb-2 text-sm sm:text-base">Selected object</h3>
+    <div id="properties" class="space-y-2 mb-4 text-xs sm:text-sm">
       <div class="grid grid-cols-2 gap-2">
-        <label>X <input id="propX" type="number" class="border rounded p-1 w-full" /></label>
-        <label>Y <input id="propY" type="number" class="border rounded p-1 w-full" /></label>
+        <label>X <input id="propX" type="number" class=" rounded p-1 w-full text-sm" /></label>
+        <label>Y <input id="propY" type="number" class=" rounded p-1 w-full text-sm" /></label>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <label>W <input id="propW" type="number" class="border rounded p-1 w-full" /></label>
-        <label>H <input id="propH" type="number" class="border rounded p-1 w-full" /></label>
+        <label>W <input id="propW" type="number" class=" rounded p-1 w-full text-sm" /></label>
+        <label>H <input id="propH" type="number" class=" rounded p-1 w-full text-sm" /></label>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <label>Rotate <input id="propR" type="number" class="border rounded p-1 w-full" /></label>
+        <label>Rotate <input id="propR" type="number" class=" rounded p-1 w-full text-sm" /></label>
         <label>Opacity <input id="propO" type="number" min="0" max="1" step="0.05"
-            class="border rounded p-1 w-full" /></label>
+            class=" rounded p-1 w-full text-sm" /></label>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <label>Font <input id="propFont" type="number" class="border rounded p-1 w-full" /></label>
-        <label>Color <input id="propColor" type="color" class="border rounded p-1 w-full" /></label>
+        <label>Font <input id="propFont" type="number" class=" rounded p-1 w-full text-sm" /></label>
+        <label>Color <input id="propColor" type="color" class=" rounded p-1 w-full" /></label>
       </div>
       <div class="flex gap-2">
-        <button id="btnBring" class="flex-1 bg-gray-200 rounded p-2">Bring forward</button>
-        <button id="btnSend" class="flex-1 bg-gray-200 rounded p-2">Send back</button>
+        <button id="btnBring" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Bring forward</button>
+        <button id="btnSend" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Send back</button>
       </div>
       <div class="flex gap-2">
-        <button id="btnDelete" class="flex-1 bg-red-200 rounded p-2">Delete</button>
-        <button id="btnDuplicate" class="flex-1 bg-gray-200 rounded p-2">Duplicate</button>
+        <button id="btnDelete" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Delete</button>
+        <button id="btnDuplicate" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Duplicate</button>
       </div>
     </div>
 
-    <label class="text-sm">Font Family
-      <select id="fontFamily" class="border rounded p-1 w-full">
+    <label class="text-xs sm:text-sm">Font Family
+      <select id="fontFamily" class=" rounded p-1 w-full text-sm">
         <option value="Arial">Arial</option>
         <option value="Impact">Impact</option>
         <option value="Times New Roman">Times New Roman</option>
@@ -87,75 +102,71 @@
     </label>
 
 
-    <hr class="my-4" />
-
-    <h3 class="font-semibold mb-2">Filters</h3>
-    <label class="text-sm">Brightness <input id="filterBrightness" type="range" min="-100" max="100" value="0"
+    <h3 class="font-semibold mb-2 text-sm sm:text-base">Filters</h3>
+    <label class="text-xs sm:text-sm">Brightness <input id="filterBrightness" type="range" min="-100" max="100" value="0"
         class="w-full" /></label>
-    <label class="text-sm">Contrast <input id="filterContrast" type="range" min="-100" max="100" value="0"
+    <label class="text-xs sm:text-sm">Contrast <input id="filterContrast" type="range" min="-100" max="100" value="0"
         class="w-full" /></label>
-    <label class="text-sm">Transparency <input id="filterTransparency" type="range" min="0" max="100" value="1"
+    <label class="text-xs sm:text-sm">Transparency <input id="filterTransparency" type="range" min="0" max="100" value="1"
         class="w-full" /></label>
-    <label class="text-sm">Blur <input id="filterBlur" type="range" min="0" max="1" step="0.01" value="0"
+    <label class="text-xs sm:text-sm">Blur <input id="filterBlur" type="range" min="0" max="1" step="0.01" value="0"
         class="w-full" /></label>
 
-
-    <label class="text-sm flex items-center gap-2"><input id="filterGray" type="checkbox" /> Grayscale</label>
+    <label class="text-xs sm:text-sm flex items-center gap-2"><input id="filterGray" type="checkbox" /> Grayscale</label>
     <div class="flex gap-2 mt-2 mb-4">
-      <button id="btnApplyFilters" class="flex-1 bg-gray-200 p-2 rounded">Apply</button>
-      <button id="btnResetFilters" class="flex-1 bg-gray-200 p-2 rounded">Reset</button>
+      <button id="btnApplyFilters" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 p-2 rounded text-sm">Apply</button>
+      <button id="btnResetFilters" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 p-2 rounded text-sm">Reset</button>
     </div>
-    <button id="btnBgRemove" class="px-3 py-2 bg-red-500 text-white rounded mt-2">
+    <button id="btnBgRemove" class="px-3 py-2 bg-red-600 text-white rounded mt-2 text-sm w-full sm:w-auto">
       Remove Background
     </button>
-    <div class="mt-3 space-y-2 bg-gray-50 p-3 rounded border">
-      <label class="text-sm flex items-center justify-between">
+    <div class="mt-3 space-y-2  p-3 rounded ">
+      <label class="text-xs sm:text-sm flex items-center justify-between">
         Color to remove
-        <input id="bgColorPicker" type="color" value="#ffffff" class="ml-2 w-10 h-6 border rounded" />
+        <input id="bgColorPicker" type="color" value="#ffffff" class="ml-2 w-10 h-6  rounded" />
       </label>
 
-      <label class="text-sm">
+      <label class="text-xs sm:text-sm">
         Tolerance: <span id="tolValue">40</span>
         <input id="bgTolerance" type="range" min="0" max="255" value="40" class="w-full" />
       </label>
 
-      <button id="btnSampleColor" class="px-2 py-1 bg-gray-200 text-sm rounded w-full">
+      <button id="btnSampleColor" class="px-2 py-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 text-xs sm:text-sm rounded w-full">
         Pick color from image (center pixel)
       </button>
     </div>
-    <!-- add somewhere in body -->
+
     <div id="magnifier" style="position:fixed; width:48px; height:48px; border:2px solid #000;
-            border-radius:6px; pointer-events:none; display:none; z-index:9999;
+            -radius:6px; pointer-events:none; display:none; z-index:9999;
             image-rendering:pixelated; background-size:cover;"></div>
 
-    <hr class="my-4" />
 
-    <h3 class="font-semibold mb-2">Layers</h3>
-    <div id="layers" class="space-y-2 max-h-40 overflow-auto mb-4"></div>
+    <h3 class="font-semibold mb-2 text-sm sm:text-base">Layers</h3>
+    <div id="layers" class="space-y-2 max-h-40 overflow-auto mb-4 text-sm"></div>
 
     <div class="flex gap-2 mb-4">
-      <button id="btnUndo" class="flex-1 bg-gray-200 rounded p-2">Undo</button>
-      <button id="btnRedo" class="flex-1 bg-gray-200 rounded p-2">Redo</button>
+      <button id="btnUndo" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Undo</button>
+      <button id="btnRedo" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Redo</button>
     </div>
 
-    <div class="flex gap-2 mb-4">
-      <button id="btnExport" class="flex-1 bg-blue-600 text-white rounded p-2">Export PNG</button>
-      <button id="btnExportMockup" class="flex-1 bg-blue-600 text-white rounded p-2">With Mockup</button>
+    <div class="flex flex-col sm:flex-row gap-2 mb-4">
+      <button id="btnExport" class="flex-1 bg-[#FF5B4A] text-white rounded p-2 text-sm">Export PNG</button>
+      <button id="btnExportMockup" class="flex-1 bg-[#FF5B4A] text-white rounded p-2 text-sm">With Mockup</button>
     </div>
 
     <p class="text-xs text-gray-500">Tip: Use a transparent mockup and export at 300 DPI for print.</p>
   </div>
 
-  <div class="flex-1 flex flex-col gap-4">
-    <div class="flex gap-2 items-end">
-      <label>Canvas W <input id="canvasW" type="number" value="1000" class="border p-1 rounded w-24" /></label>
-      <label>Canvas H <input id="canvasH" type="number" value="800" class="border p-1 rounded w-24" /></label>
-      <button id="btnResize" class="bg-gray-200 rounded p-2">Resize</button>
-      <button id="btnFit" class="bg-gray-200 rounded p-2">Fit</button>
-    </div>
+  <div class="flex-1 flex flex-col gap-2 sm:gap-4">
+    <!-- <div class="flex flex-wrap gap-2 items-end">
+      <label class="text-xs sm:text-sm">Canvas W <input id="canvasW" type="number" value="1000" class=" p-1 rounded w-20 sm:w-24 text-sm" /></label>
+      <label class="text-xs sm:text-sm">Canvas H <input id="canvasH" type="number" value="800" class=" p-1 rounded w-20 sm:w-24 text-sm" /></label>
+      <button id="btnResize" class="bg-gray-200 rounded px-2 sm:px-3 py-2 text-sm">Resize</button>
+      <button id="btnFit" class="bg-gray-200 rounded px-2 sm:px-3 py-2 text-sm">Fit</button>
+    </div> -->
 
-    <div class="bg-white shadow-lg rounded-xl p-4 flex justify-center items-center">
-      <canvas id="c" width="1200" height="500" class="rounded border"></canvas>
+    <div class="bg-white shadow-lg rounded-xl flex justify-center items-center overflow-hidden">
+      <canvas id="c" width="900" height="530" class="rounded  w-full max-w-full h-auto"></canvas>
     </div>
   </div>
 </body>
