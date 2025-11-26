@@ -11,34 +11,38 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <style>
-  input{
+  input {
     background-color: #E5DBD3;
-    border: 1px white solid ;
+    border: 1px white solid;
     border-radius: 8px;
     padding: 10px 16px 10px 16px;
-    gap:10px;
+    gap: 10px;
   }
-  input[type="file"]{
+
+  input[type="file"] {
     all: unset;
   }
+
   input:focus {
     outline: none;
   }
-  ::placeholder{
+
+  ::placeholder {
     color: black !important;
   }
+
   input::file-selector-button {
     background-color: #FF5B4A;
-    border:none;
+    border: none;
     font-weight: 400;
-    color:white;
+    color: white;
     cursor: pointer;
   }
-  
+
   .dropdown {
     position: relative;
   }
-  
+
   .dropdown-menu {
     display: none;
     position: absolute;
@@ -47,27 +51,27 @@
     right: 0;
     background-color: white;
     border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     z-index: 10;
     margin-top: 4px;
     overflow: hidden;
   }
-  
+
   .dropdown-menu.show {
     display: block;
   }
-  
+
   .dropdown-item {
     padding: 10px 16px;
     cursor: pointer;
     transition: all 0.2s;
     border-bottom: 1px solid #f0f0f0;
   }
-  
+
   .dropdown-item:last-child {
     border-bottom: none;
   }
-  
+
   .dropdown-item:hover {
     background-color: #FF5B4A;
     color: white;
@@ -76,8 +80,12 @@
 
 <body class="bg-[#E5DBD3] p-2 sm:p-6 flex flex-col lg:flex-row gap-2 sm:gap-6 font-sans min-h-screen">
   <div class="w-full font-[400] lg:w-96 overflow-hidden rounded-xl p-3 sm:p-4 shadow-lg overflow-y-auto lg:h-[90vh]">
-    <h2 class="text-xl sm:text-2xl font-semibold mb-2">Photo editor</h2>
-    <p class="text-xs sm:text-sm text-gray-500 mb-4">Upload assets, add text, move/scale/rotate, apply filters, and export a
+    <div class="flex mb-2">
+      <img src="BabkaLogo.svg" alt="BabkaLogo">
+      <h2 class="text-xl sm:text-2xl font-semibold mt-4 ml-2">Photo editor</h2>
+    </div>
+    <p class="text-xs sm:text-sm text-gray-500 mb-4">Upload assets, add text, move/scale/rotate, apply filters, and
+      export a
       print-ready PNG.</p>
 
 
@@ -89,15 +97,19 @@
       <input id="imgUrl" type="text" class="flex-1  rounded p-2 w-full text-sm" placeholder="https://..." />
     </div>
     <div class="mb-4">
-      <button id="btnLoadUrl" class="px-3 py-2 bg-[#1A1A1A0D] text-black hover:bg-[#FF5B4A] hover:text-white transition duration-300 rounded text-sm">Load</button>
+      <button id="btnLoadUrl"
+        class="px-3 py-2 bg-[#1A1A1A0D] text-black hover:bg-[#FF5B4A] hover:text-white transition duration-300 rounded text-sm">Load</button>
     </div>
 
     <h3 class="font-semibold mb-2 text-sm sm:text-base">Add content</h3>
     <div class="flex gap-2 mb-4">
-      <button id="btnAddText" class="flex-1 px-2 sm:px-3 py-2 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded text-sm">Add Text</button>
-      
+      <button id="btnAddText"
+        class="flex-1 px-2 sm:px-3 py-2 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded text-sm">Add
+        Text</button>
+
       <div class="dropdown flex-1">
-        <button id="btnAddShape" class="w-full px-2 sm:px-3 py-2 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded text-sm flex items-center justify-between">
+        <button id="btnAddShape"
+          class="w-full px-2 sm:px-3 py-2 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded text-sm flex items-center justify-between">
           Add Shape
           <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -136,12 +148,18 @@
         <label>Color <input id="propColor" type="color" class=" rounded p-1 w-full" /></label>
       </div>
       <div class="flex gap-2">
-        <button id="btnBring" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Bring forward</button>
-        <button id="btnSend" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Send back</button>
+        <button id="btnBring"
+          class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Bring
+          forward</button>
+        <button id="btnSend"
+          class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Send
+          back</button>
       </div>
       <div class="flex gap-2">
-        <button id="btnDelete" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Delete</button>
-        <button id="btnDuplicate" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Duplicate</button>
+        <button id="btnDelete"
+          class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Delete</button>
+        <button id="btnDuplicate"
+          class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Duplicate</button>
       </div>
     </div>
 
@@ -158,19 +176,22 @@
 
 
     <h3 class="font-semibold mb-2 text-sm sm:text-base">Filters</h3>
-    <label class="text-xs sm:text-sm">Brightness <input id="filterBrightness" type="range" min="-100" max="100" value="0"
-        class="w-full" /></label>
+    <label class="text-xs sm:text-sm">Brightness <input id="filterBrightness" type="range" min="-100" max="100"
+        value="0" class="w-full" /></label>
     <label class="text-xs sm:text-sm">Contrast <input id="filterContrast" type="range" min="-100" max="100" value="0"
         class="w-full" /></label>
-    <label class="text-xs sm:text-sm">Transparency <input id="filterTransparency" type="range" min="0" max="100" value="1"
-        class="w-full" /></label>
+    <label class="text-xs sm:text-sm">Transparency <input id="filterTransparency" type="range" min="0" max="100"
+        value="1" class="w-full" /></label>
     <label class="text-xs sm:text-sm">Blur <input id="filterBlur" type="range" min="0" max="1" step="0.01" value="0"
         class="w-full" /></label>
 
-    <label class="text-xs sm:text-sm flex items-center gap-2"><input id="filterGray" type="checkbox" /> Grayscale</label>
+    <label class="text-xs sm:text-sm flex items-center gap-2"><input id="filterGray" type="checkbox" />
+      Grayscale</label>
     <div class="flex gap-2 mt-2 mb-4">
-      <button id="btnApplyFilters" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 p-2 rounded text-sm">Apply</button>
-      <button id="btnResetFilters" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 p-2 rounded text-sm">Reset</button>
+      <button id="btnApplyFilters"
+        class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 p-2 rounded text-sm">Apply</button>
+      <button id="btnResetFilters"
+        class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 p-2 rounded text-sm">Reset</button>
     </div>
     <button id="btnBgRemove" class="px-3 py-2 bg-red-600 text-white rounded mt-2 text-sm w-full sm:w-auto">
       Remove Background
@@ -186,7 +207,8 @@
         <input id="bgTolerance" type="range" min="0" max="255" value="40" class="w-full" />
       </label>
 
-      <button id="btnSampleColor" class="px-2 py-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 text-xs sm:text-sm rounded w-full">
+      <button id="btnSampleColor"
+        class="px-2 py-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 text-xs sm:text-sm rounded w-full">
         Pick color from image (center pixel)
       </button>
     </div>
@@ -200,8 +222,10 @@
     <div id="layers" class="space-y-2 max-h-40 overflow-auto mb-4 text-sm"></div>
 
     <div class="flex gap-2 mb-4">
-      <button id="btnUndo" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Undo</button>
-      <button id="btnRedo" class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Redo</button>
+      <button id="btnUndo"
+        class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Undo</button>
+      <button id="btnRedo"
+        class="flex-1 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded p-2 text-sm">Redo</button>
     </div>
 
     <div class="flex flex-col sm:flex-row gap-2 mb-4">
