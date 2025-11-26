@@ -28,12 +28,50 @@
     color: black !important;
   }
   input::file-selector-button {
-  background-color: #FF5B4A;
-  border:none;
-  font-weight: 400;
-  color:white;
-  cursor: pointer;
-}
+    background-color: #FF5B4A;
+    border:none;
+    font-weight: 400;
+    color:white;
+    cursor: pointer;
+  }
+  
+  .dropdown {
+    position: relative;
+  }
+  
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 10;
+    margin-top: 4px;
+    overflow: hidden;
+  }
+  
+  .dropdown-menu.show {
+    display: block;
+  }
+  
+  .dropdown-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  .dropdown-item:last-child {
+    border-bottom: none;
+  }
+  
+  .dropdown-item:hover {
+    background-color: #FF5B4A;
+    color: white;
+  }
 </style>
 
 <body class="bg-[#E5DBD3] p-2 sm:p-6 flex flex-col lg:flex-row gap-2 sm:gap-6 font-sans min-h-screen">
@@ -57,7 +95,24 @@
     <h3 class="font-semibold mb-2 text-sm sm:text-base">Add content</h3>
     <div class="flex gap-2 mb-4">
       <button id="btnAddText" class="flex-1 px-2 sm:px-3 py-2 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded text-sm">Add Text</button>
-      <button id="btnAddRect" class="flex-1 px-2 sm:px-3 py-2 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded text-sm">Add Shape</button>
+      
+      <div class="dropdown flex-1">
+        <button id="btnAddShape" class="w-full px-2 sm:px-3 py-2 bg-[#1A1A1A0D] text-black hover:text-white hover:bg-[#FF5B4A] transition duration-300 rounded text-sm flex items-center justify-between">
+          Add Shape
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        <div id="shapeDropdown" class="dropdown-menu">
+          <div class="dropdown-item" data-shape="rectangle">Rectangle</div>
+          <div class="dropdown-item" data-shape="circle">Circle</div>
+          <div class="dropdown-item" data-shape="triangle">Triangle</div>
+          <div class="dropdown-item" data-shape="ellipse">Ellipse</div>
+          <div class="dropdown-item" data-shape="polygon">Polygon</div>
+          <div class="dropdown-item" data-shape="line">Line</div>
+          <div class="dropdown-item" data-shape="star">Star</div>
+        </div>
+      </div>
     </div>
 
 
@@ -158,13 +213,6 @@
   </div>
 
   <div class="flex-1 flex flex-col gap-2 sm:gap-4">
-    <!-- <div class="flex flex-wrap gap-2 items-end">
-      <label class="text-xs sm:text-sm">Canvas W <input id="canvasW" type="number" value="1000" class=" p-1 rounded w-20 sm:w-24 text-sm" /></label>
-      <label class="text-xs sm:text-sm">Canvas H <input id="canvasH" type="number" value="800" class=" p-1 rounded w-20 sm:w-24 text-sm" /></label>
-      <button id="btnResize" class="bg-gray-200 rounded px-2 sm:px-3 py-2 text-sm">Resize</button>
-      <button id="btnFit" class="bg-gray-200 rounded px-2 sm:px-3 py-2 text-sm">Fit</button>
-    </div> -->
-
     <div class="bg-white shadow-lg rounded-xl flex justify-center items-center overflow-hidden">
       <canvas id="c" width="900" height="530" class="rounded  w-full max-w-full h-auto"></canvas>
     </div>
