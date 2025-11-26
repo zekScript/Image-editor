@@ -9,6 +9,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
   <script type="module" src="mug-designer.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <style>
   input {
@@ -94,11 +96,8 @@
   <div class="w-full font-[400] overflow-hidden rounded-xl p-3 sm:p-4 shadow-lg overflow-y-auto lg:h-[90vh] lg:w-[25%]">
     <div class="flex mb-2">
       <img src="BabkaLogo.svg" alt="BabkaLogo">
-      <h2 class="text-xl sm:text-2xl font-semibold mt-4 ml-2">Photo editor</h2>
+      <h2 class="text-xl sm:text-2xl font-semibold mt-4 ml-2">Photo Editor</h2>
     </div>
-    <p class="text-xs sm:text-sm text-gray-500 mb-4">Upload assets, add text, move/scale/rotate, apply filters, and
-      export a
-      print-ready PNG.</p>
 
 
     <h3 class="font-semibold mb-2 text-sm sm:text-base">Import</h3>
@@ -176,6 +175,7 @@
     </div>
 
     <label class="text-xs sm:text-sm">Font Family
+      <input type="text" id="fontSearch" placeholder="Search fonts..." class="rounded p-1 w-full text-sm mb-2" />
       <select id="fontFamily" class=" rounded p-1 w-full text-sm">
         <option value="Arial">Arial</option>
         <option value="Impact">Impact</option>

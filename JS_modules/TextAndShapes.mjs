@@ -10,6 +10,7 @@ export function TextAndShapes(canvas) {
       top: 100,
       fontSize: 40,
       fill: "#000000",
+      fontFamily: "Arial",
       editable: true,
     });
     canvas.add(t).setActiveObject(t);
