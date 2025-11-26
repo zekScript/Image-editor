@@ -79,7 +79,7 @@
 </style>
 
 <body class="bg-[#E5DBD3] p-2 sm:p-6 flex flex-col lg:flex-row gap-2 sm:gap-6 font-sans min-h-screen">
-  <div class="w-full font-[400] lg:w-96 overflow-hidden rounded-xl p-3 sm:p-4 shadow-lg overflow-y-auto lg:h-[90vh]">
+  <div class="w-full font-[400] overflow-hidden rounded-xl p-3 sm:p-4 shadow-lg overflow-y-auto lg:h-[95vh] lg:w-[25%]">
     <div class="flex mb-2">
       <img src="BabkaLogo.svg" alt="BabkaLogo">
       <h2 class="text-xl sm:text-2xl font-semibold mt-4 ml-2">Photo editor</h2>
@@ -236,9 +236,9 @@
     <p class="text-xs text-gray-500">Tip: Use a transparent mockup and export at 300 DPI for print.</p>
   </div>
 
-  <div class="flex-1 flex flex-col gap-2 sm:gap-4">
-    <div class="bg-white shadow-lg rounded-xl flex justify-center items-center overflow-hidden">
-      <canvas id="c" width="900" height="530" class="rounded  w-full max-w-full h-auto"></canvas>
+  <div class=" flex-1 flex flex-col gap-2 sm:gap-4 ">
+    <div class="bg-white h-[800px] shadow-lg rounded-xl flex justify-center items-center overflow-hidden md:h-full">
+      <canvas id="c" class="rounded w-full max-w-full h-[90vh]"></canvas>
     </div>
   </div>
 </body>
