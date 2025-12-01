@@ -8,7 +8,6 @@ import { bgRemoval } from "./JS_modules/bgRemoval.mjs";
 import { eyeDropper } from "./JS_modules/Eyedropper.mjs";
 import { liveFilters } from "./JS_modules/liveFilters.mjs";
 import { layerManager } from "./JS_modules/layerManager.mjs";
-// import { canvasResize } from "./JS_modules/canvas.mjs";
 import { objArrangement } from "./JS_modules/objArrangement.mjs";
 import { exportImg } from "./JS_modules/exportImg.mjs";
 import { undoRedo } from "./JS_modules/undoRedo.mjs";
@@ -26,7 +25,6 @@ window.onload = () => {
   layerManager(canvas);
   objArrangement(canvas);
   exportImg(canvas);
-  // canvasResize(canvas);
   undoRedo(canvas);
 
 };
