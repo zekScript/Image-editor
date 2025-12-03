@@ -3,12 +3,32 @@ export function bgRemoval(canvas) {
     const bgColorPicker = document.getElementById("bgColorPicker");
     const bgTolerance = document.getElementById("bgTolerance");
     const tolValue = document.getElementById("tolValue");
+    const bgRemoverDiv = document.getElementById("bgRemoverDiv")
+    console.log(bgRemoverDiv)
 
     if (bgTolerance && tolValue) {
         bgTolerance.oninput = () => {
             tolValue.textContent = bgTolerance.value;
         };
     }
+    
+     if (bgRemoverDiv) {
+        bgRemoverDiv.style.display = "none";
+    }
+
+    canvas.on("selection:created", updateBgRemoverVisibility);
+    canvas.on("selection:updated", updateBgRemoverVisibility);
+    canvas.on("selection:cleared", updateBgRemoverVisibility);
+
+    function updateBgRemoverVisibility() {
+        const activeObj = canvas.getActiveObject();
+        if (bgRemoverDiv) {
+            if (activeObj && activeObj.type === "image") {
+                bgRemoverDiv.style.display = "block";
+            } else {
+                bgRemoverDiv.style.display = "none";
+            }
+        }}
 
     btnBgRemove.onclick = () => {
         const o = canvas.getActiveObject();
